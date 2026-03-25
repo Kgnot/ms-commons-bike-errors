@@ -11,7 +11,7 @@ public class ErrorResponse {
 
     public static ErrorResponse of(AppException ex) {
         return new ErrorResponse(
-            ex.getErrorCode(),
+            ex.getErrorCode().toString(),
             ex.getMessage(),
             ex.getMsName(),
             Instant.now()

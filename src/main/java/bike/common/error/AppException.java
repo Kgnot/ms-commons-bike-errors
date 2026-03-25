@@ -2,21 +2,44 @@ package bike.common.error;
 
 public class AppException extends RuntimeException {
 
-    private final String errorCode;
+    private final ErrorCode errorCode;
     private final String msName;
+    private final String details;
 
-    public AppException(CommonErrorCode code, String servicePrefix, String msName) {
+    public AppException(ErrorCode code, String servicePrefix, String msName) {
         super(code.defaultMessage());
-        this.errorCode = code.buildCode(servicePrefix);
+        this.errorCode = code;
         this.msName = msName;
+        this.details = null;
     }
 
-    public AppException(CommonErrorCode code, String servicePrefix, String msName, String customMessage) {
+    public AppException(ErrorCode code, String servicePrefix, String msName, String customMessage) {
         super(customMessage);
-        this.errorCode = code.buildCode(servicePrefix);
+        this.errorCode = code;
         this.msName = msName;
+        this.details = null;
     }
 
-    public String getErrorCode() { return errorCode; }
-    public String getMsName() { return msName; }
+    public AppException(ErrorCode code, String servicePrefix, String msName, String customMessage, String details) {
+        super(customMessage);
+        this.errorCode = code;
+        this.msName = msName;
+        this.details = details;
+    }
+
+    public ErrorCode getErrorCode() { 
+        return errorCode; 
+    }
+    
+    public String getMsName() { 
+        return msName; 
+    }
+    
+    public String getDetails() { 
+        return details; 
+    }
+    
+    public String getBuiltErrorCode() {
+        return errorCode.buildCode(msName);
+    }
 }
