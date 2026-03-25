@@ -12,6 +12,8 @@ public enum CommonErrorCode {
     USUARIO_NO_AUTORIZADO_CUENTA("APP-CTA-002", "Usuario no autorizado para operar la cuenta"),
     MONTO_INVALIDO("DOM-CTA-001", "Monto invalido"),
     SALDO_INSUFICIENTE("DOM-CTA-002", "Saldo insuficiente"),
+    // MONEDA
+    MONEDA_NO_ENCONTRADA("APP-MON-001", "Moneda no encontrada"),
 
     // TRANSACCION
     TRANSACCION_NO_ENCONTRADA("APP-TRX-001", "Transaccion no encontrada"),
